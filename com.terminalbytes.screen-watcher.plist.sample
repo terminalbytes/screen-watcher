@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Sample launchd agent for screen-watcher.
+
+  Replace <USERNAME> with your macOS short username (run `whoami` to check).
+  Replace <REPO_PATH> with the absolute path where you cloned this repo.
+
+  Install:
+    cp com.terminalbytes.screen-watcher.plist.sample \
+       ~/Library/LaunchAgents/com.terminalbytes.screen-watcher.plist
+    # edit the file to replace placeholders
+    launchctl load -w ~/Library/LaunchAgents/com.terminalbytes.screen-watcher.plist
+
+  Restart after changes:
+    launchctl unload ~/Library/LaunchAgents/com.terminalbytes.screen-watcher.plist
+    launchctl load -w ~/Library/LaunchAgents/com.terminalbytes.screen-watcher.plist
+
+  Logs:
+    tail -f <REPO_PATH>/screen_watcher.log
+    tail -f <REPO_PATH>/screen_watcher.err.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.terminalbytes.screen-watcher</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string><REPO_PATH>/venv/bin/python</string>
+        <string><REPO_PATH>/screen_watcher.py</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>KASA_HOST</key>
+        <string>192.168.1.100</string>
+        <key>KASA_OUTLET_NAMES</key>
+        <string>Standing Lamp,Fidget</string>
+        <key>MOTOR_PORT</key>
+        <string>/dev/cu.usbmodem8401</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string><REPO_PATH>/screen_watcher.log</string>
+
+    <key>StandardErrorPath</key>
+    <string><REPO_PATH>/screen_watcher.err.log</string>
+
+    <key>WorkingDirectory</key>
+    <string><REPO_PATH></string>
+</dict>
+</plist>

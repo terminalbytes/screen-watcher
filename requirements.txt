@@ -1,0 +1,4 @@
+python-kasa
+pyobjc-core
+pyobjc-framework-Cocoa
+pyserial
